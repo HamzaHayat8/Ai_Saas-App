@@ -21,7 +21,7 @@ function Review_Resume() {
         formData,
         {
           headers: { Authorization: `Bearer ${await getToken()}` },
-        }
+        },
       );
       if (data.success) {
         setAllData(data);

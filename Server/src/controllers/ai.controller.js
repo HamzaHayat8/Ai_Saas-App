@@ -30,7 +30,7 @@ export const generatetext = async (req, res) => {
     }
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.0-flash",
+      model: "gemini-3-flash-preview",
       contents: [
         {
           role: "user",
@@ -82,7 +82,7 @@ export const generateBlog = async (req, res) => {
     }
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.0-flash",
+      model: "gemini-3-flash-preview",
       contents: [
         {
           role: "user",
@@ -145,12 +145,12 @@ export const generateImage = async (req, res) => {
           "x-api-key": process.env.CLIPDROP_API_KEY,
         },
         responseType: "arraybuffer",
-      }
+      },
     );
 
     const base64Data = `data:image/png;base64,${Buffer.from(
       data,
-      "binary"
+      "binary",
     ).toString("base64")}`;
 
     // Upload to Cloudinary
@@ -267,7 +267,7 @@ export const removeObject = async (req, res) => {
             prompt: `remove the ${object}`,
           },
         ],
-      }
+      },
     );
 
     console.log("Transformation result:", transformationResult);
